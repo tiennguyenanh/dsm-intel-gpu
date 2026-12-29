@@ -9,7 +9,7 @@ Makes the graphics unit inside Intel CPUs usable on DSM systems of the **denvert
 ## What it can do
 - Lets programs compute on the Intel GPU through `/dev/dri/renderD*`
 - Lets [NextSurveillance](https://github.com/tiennguyenanh/NextSurveillance) recognise people, vehicles and pets on the GPU. Measured on the machine above: 108 ms for a picture instead of 184 ms, with about a tenth of the CPU work
-- Can be tried without installing anything: a restart of the NAS removes it
+- Is installed like any other package and tried with one button
 - Takes itself out when something goes wrong (see below)
 
 ## What it cannot do yet
@@ -37,27 +37,38 @@ How far each version was tested:
 | 7.2 | yes | yes | no |
 | 7.3 | yes | no | no |
 
-## Use
-Download the archive from Releases and unpack it in a shared folder on `/volume1`. Connect by SSH, go to that folder, then:
+On the real machine, the package was installed on DSM 7.4.1 with the driver already loaded by hand, and all four parts of the GPU passed their check. Loading by itself after a restart has only been tested in virtual machines so far.
 
-```
-sudo sh gpu.sh try        load it and test the GPU; installs nothing
-sudo sh gpu.sh keep       within 5 minutes, when the NAS is fine
-sudo sh gpu.sh enable     load it at every start; possible after "keep"
-sudo sh gpu.sh disable    no longer load it at start
-sudo sh gpu.sh status     state and log
-sudo sh gpu.sh remove     take it out and delete everything
-```
+## Install
+No SSH and no commands.
+
+1. Download `IntelGPUDriver-denverton-….spk` from [Releases](https://github.com/tiennguyenanh/dsm-intel-gpu/releases)
+2. DSM → **Package Center** → **Manual Install** → choose the file
+3. Open **Intel GPU Driver** from the main menu and press **Try the driver**
+4. After about a minute it says that the GPU works. Look around in DSM, then press **All fine, keep it**
+
+Done. From now on the driver is loaded by itself, about 2 minutes after the NAS has started.
+
+![The page of the package](images/page.png)
+
+To turn it off, press **Turn off** on the same page. To remove it, uninstall the package. When an app is still using the GPU, the driver is gone after the next restart.
 
 ## When something goes wrong
-- The driver reports an error: it is taken out at once.
-- You do not run `keep`: it is taken out after 5 minutes.
-- The NAS hangs: it restarts by itself, usually within about 2 minutes, and is as it was before.
-- It still hangs after 5 minutes: switch it off with the power button and on again. The driver is not loaded.
-- With `enable`, loading at start is switched off by itself after a hang while loading, after two sudden power losses in a row, and after a DSM update.
-- You cannot get into DSM: add `gpu_intel=off` to the kernel command line of your loader.
+You need not do anything:
 
-Please open an issue with `state/log.txt`, also when it works: say which CPU and DSM version you have.
+- The driver reports an error: it is taken out at once.
+- You do not press "keep": it is taken out after 5 minutes.
+- The NAS hangs: it restarts by itself, usually within about 2 minutes, and is as it was before.
+- After a hang while loading, after two sudden power losses in a row and after a DSM update, the driver switches itself off. The page tells you why and offers to try again.
+
+If it still hangs after 5 minutes, switch the NAS off with the power button and on again. If you cannot get into DSM, add `gpu_intel=off` to the kernel command line of your loader.
+
+Please open an issue with the text under **Details for a problem report**, also when it works: say which CPU and DSM version you have.
+
+## Root rights
+Loading a driver needs root, and DSM 7 runs packages without it. One small program in this package therefore runs as root. It accepts nine fixed words such as "try" and "off", only the package's own account can start it, and the driver is inside it, so that it cannot be swapped. The page is for DSM administrators only.
+
+Synology does not officially offer this way to packages of others. It works on DSM 7.4.1; a later DSM may refuse it.
 
 ## Coming soon: NVIDIA driver 550
 For DVA3221 systems with an NVIDIA card. It will have its own repository.
@@ -66,13 +77,18 @@ For DVA3221 systems with an NVIDIA card. It will have its own repository.
 
 **What it should bring**
 - RTX 30 and RTX 40 cards, which driver 440 does not know, next to the older ones
-- CUDA up to 12.4, for AI programs and containers
+- A newer CUDA than driver 440 offers, for AI programs and containers
 - The base for recognition on NVIDIA cards in NextSurveillance
 
 **Where it stands.** It compiles for DSM 7.2 and 7.3. It has **not been loaded on a machine with a card yet**, so none of this is promised, and there is no download. RTX 50 cards need driver 570 or later, which does not support this kernel.
 
+## For those who prefer SSH
+```
+sudo sh /usr/local/gpu-intel/gpu.sh try | keep | on | off | log
+```
+
 ## Licence
-GPL-2.0, see `LICENSE`. The driver is built from the kernel sources Synology publishes under the GPL, with changes. `gpu_test` includes the GNU C library (LGPL-2.1).
+GPL-2.0, see `LICENSE`. The driver is built from the kernel sources Synology publishes under the GPL, with changes. `gpu_test` and `gpu-helper` include the GNU C library (LGPL-2.1).
 
 **Source code:** for at least three years from each release, anybody who asks gets the complete source code of these files, at no more than the cost of sending it. Open an issue to ask.
 

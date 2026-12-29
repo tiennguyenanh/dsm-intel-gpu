@@ -9,7 +9,7 @@ Giúp DSM nền **denverton** dùng được GPU tích hợp trong CPU Intel, th
 ## Làm được gì
 - Cho chương trình tính toán trên GPU Intel qua `/dev/dri/renderD*`
 - Cho [NextSurveillance](https://github.com/tiennguyenanh/NextSurveillance) nhận dạng người, xe và vật nuôi bằng GPU. Đo trên máy kể trên: 108 ms mỗi hình thay vì 184 ms, CPU chỉ tốn khoảng một phần mười
-- Thử được mà không cài gì: khởi động lại NAS là hết
+- Cài như mọi gói khác, thử bằng một nút bấm
 - Tự gỡ khi có sự cố (xem bên dưới)
 
 ## Chưa làm được gì
@@ -37,27 +37,38 @@ Từng bản đã thử tới đâu:
 | 7.2 | rồi | rồi | chưa |
 | 7.3 | rồi | chưa | chưa |
 
-## Cách dùng
-Tải tệp nén ở Releases, giải nén vào một thư mục chia sẻ trên `/volume1`. Vào SSH, tới thư mục đó rồi chạy:
+Trên máy thật, gói đã cài được vào DSM 7.4.1 khi driver đang được nạp tay từ trước, và cả bốn phần của GPU đều đạt phép kiểm. Phần tự nạp sau khi khởi động lại đến nay mới thử trong máy ảo.
 
-```
-sudo sh gpu.sh try        nạp và thử GPU, không cài gì
-sudo sh gpu.sh keep       chạy trong vòng 5 phút nếu NAS vẫn ổn
-sudo sh gpu.sh enable     tự nạp mỗi lần khởi động, chỉ bật được sau "keep"
-sudo sh gpu.sh disable    thôi tự nạp
-sudo sh gpu.sh status     xem tình trạng và nhật ký
-sudo sh gpu.sh remove     gỡ và xoá hết
-```
+## Cài đặt
+Không cần SSH, không phải gõ lệnh.
+
+1. Tải `IntelGPUDriver-denverton-….spk` ở [Releases](https://github.com/tiennguyenanh/dsm-intel-gpu/releases)
+2. DSM → **Package Center** → **Manual Install** → chọn tệp vừa tải
+3. Mở **Intel GPU Driver** từ menu chính rồi bấm **Thử driver**
+4. Khoảng một phút sau, trang báo GPU chạy được. Xem qua DSM, thấy ổn thì bấm **Vẫn ổn, giữ lại**
+
+Xong. Từ đó driver tự nạp, khoảng 2 phút sau khi NAS khởi động.
+
+![Trang của gói](images/page.png)
+
+Muốn tắt thì bấm **Tắt** ngay trên trang đó. Muốn gỡ thì gỡ gói như bình thường. Nếu còn ứng dụng đang dùng GPU, driver hết chạy sau lần khởi động lại tới.
 
 ## Khi có sự cố
-- Driver báo lỗi: tự gỡ ngay.
-- Không chạy `keep`: tự gỡ sau 5 phút.
-- NAS treo: tự khởi động lại, thường trong khoảng 2 phút, rồi trở về như cũ.
-- Quá 5 phút vẫn treo: giữ nút nguồn để tắt rồi bật lại. Driver không tự nạp.
-- Khi đã `enable`: tự tắt nếu NAS treo lúc nạp, mất điện đột ngột 2 lần liền, hoặc DSM được cập nhật.
-- Không vào được DSM: thêm `gpu_intel=off` vào dòng lệnh nhân (cmdline) của loader.
+Bạn không phải làm gì:
 
-Hãy mở Issue kèm tệp `state/log.txt`, kể cả khi chạy tốt, và cho biết CPU cùng bản DSM của bạn.
+- Driver báo lỗi: tự gỡ ngay.
+- Không bấm "giữ lại": tự gỡ sau 5 phút.
+- NAS treo: tự khởi động lại, thường trong khoảng 2 phút, rồi trở về như cũ.
+- Nếu NAS treo lúc nạp driver, mất điện đột ngột 2 lần liền, hoặc DSM được cập nhật: driver tự tắt. Trang của gói nói rõ lý do và có nút thử lại.
+
+Quá 5 phút vẫn treo thì giữ nút nguồn để tắt rồi bật lại. Không vào được DSM thì thêm `gpu_intel=off` vào dòng lệnh nhân (cmdline) của loader.
+
+Hãy mở Issue kèm phần **Chi tiết để báo lỗi** trên trang, kể cả khi chạy tốt, và cho biết CPU cùng bản DSM của bạn.
+
+## Quyền root
+Nạp driver cần quyền root, mà DSM 7 không cho gói thường quyền này. Vì vậy trong gói có một chương trình nhỏ chạy bằng root. Nó chỉ nhận chín yêu cầu cố định như "thử" hay "tắt", chỉ tài khoản riêng của gói gọi được, và driver nằm ngay bên trong nên không ai tráo được. Trang điều khiển chỉ dành cho quản trị viên DSM.
+
+Synology không chính thức mở cách này cho gói của người khác. DSM 7.4.1 chạy được, bản DSM sau này có thể chặn.
 
 ## Sắp ra mắt: driver NVIDIA 550
 Dành cho máy DVA3221 có card NVIDIA, sẽ nằm ở kho riêng.
@@ -66,13 +77,18 @@ Dành cho máy DVA3221 có card NVIDIA, sẽ nằm ở kho riêng.
 
 **Dự kiến mang lại**
 - Dùng được card RTX 30 và RTX 40, thứ driver 440 không nhận, bên cạnh các card cũ hơn
-- CUDA tới 12.4 cho phần mềm AI và container
+- CUDA mới hơn bản đi kèm driver 440, cho phần mềm AI và container
 - Nền tảng để NextSurveillance nhận dạng bằng card NVIDIA
 
 **Đang tới đâu.** Đã biên dịch được cho DSM 7.2 và 7.3. **Chưa từng nạp trên máy có card thật**, nên chưa hứa được điều gì và chưa có tệp tải. Card RTX 50 cần driver 570 trở lên, mà bản đó không hỗ trợ nhân này.
 
+## Dành cho người thích dùng SSH
+```
+sudo sh /usr/local/gpu-intel/gpu.sh try | keep | on | off | log
+```
+
 ## Giấy phép
-GPL-2.0, xem `LICENSE`. Driver dựng từ mã nguồn nhân mà Synology công bố theo GPL, có sửa đổi. `gpu_test` có kèm thư viện C của GNU (LGPL-2.1).
+GPL-2.0, xem `LICENSE`. Driver dựng từ mã nguồn nhân mà Synology công bố theo GPL, có sửa đổi. `gpu_test` và `gpu-helper` có kèm thư viện C của GNU (LGPL-2.1).
 
 **Mã nguồn:** trong ít nhất ba năm kể từ mỗi bản phát hành, ai yêu cầu cũng được nhận đầy đủ mã nguồn của các tệp này, chi phí không quá tiền gửi. Mở Issue để yêu cầu.
 

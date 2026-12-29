@@ -72,17 +72,11 @@ Loading a driver needs root, and DSM 7 runs packages without it. One small progr
 
 Synology does not officially offer this way to packages of others. It works on DSM 7.4.1; a later DSM may refuse it.
 
-## Coming soon: NVIDIA driver 550
-For DVA3221 systems with an NVIDIA card. It will have its own repository.
+## Do you need this driver?
+It is for those who want to stay on the **DVA3221**. If the model does not matter to you, DSM as an **SA6400** may be the easier way: loaders such as Arc bring an Intel driver for it, which also covers newer CPUs.
 
-**What it is for.** DSM for the DVA3221 comes with NVIDIA driver 440. Newer cards do not work with it, and neither do programs that need a recent CUDA. Driver 550.163.01 is the last branch that still supports DSM's old kernel (4.4).
-
-**What it should bring**
-- RTX 30 and RTX 40 cards, which driver 440 does not know, next to the older ones
-- A newer CUDA than driver 440 offers, for AI programs and containers
-- The base for recognition on NVIDIA cards in NextSurveillance
-
-**Where it stands.** It compiles for DSM 7.2 and 7.3. It has **not been loaded on a machine with a card yet**, so none of this is promised, and there is no download. RTX 50 cards need driver 570 or later, which does not support this kernel.
+## NVIDIA cards
+This package is for Intel only. For an NVIDIA card in a DVA3221 system, see [syno_nvidia_gpu_driver](https://github.com/pdbear/syno_nvidia_gpu_driver) by pdbear (driver 550). It is not our work and we have not tested it.
 
 ## For those who prefer SSH
 ```

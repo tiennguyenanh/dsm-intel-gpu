@@ -72,17 +72,11 @@ Nạp driver cần quyền root, mà DSM 7 không cho gói thường quyền nà
 
 Synology không chính thức mở cách này cho gói của người khác. DSM 7.4.1 chạy được, bản DSM sau này có thể chặn.
 
-## Sắp ra mắt: driver NVIDIA 550
-Dành cho máy DVA3221 có card NVIDIA, sẽ nằm ở kho riêng.
+## Bạn có cần driver này không?
+Driver này dành cho người muốn giữ kiểu máy **DVA3221**. Nếu kiểu máy nào cũng được thì chạy DSM kiểu **SA6400** có thể dễ hơn: các loader như Arc đã kèm driver Intel cho nền đó, chạy được cả CPU đời mới hơn.
 
-**Để làm gì.** DSM của DVA3221 kèm driver NVIDIA 440. Card mới không chạy với bản đó, phần mềm cần CUDA mới cũng vậy. Bản 550.163.01 là nhánh cuối còn hỗ trợ nhân cũ 4.4 của DSM.
-
-**Dự kiến mang lại**
-- Dùng được card RTX 30 và RTX 40, thứ driver 440 không nhận, bên cạnh các card cũ hơn
-- CUDA mới hơn bản đi kèm driver 440, cho phần mềm AI và container
-- Nền tảng để NextSurveillance nhận dạng bằng card NVIDIA
-
-**Đang tới đâu.** Đã biên dịch được cho DSM 7.2 và 7.3. **Chưa từng nạp trên máy có card thật**, nên chưa hứa được điều gì và chưa có tệp tải. Card RTX 50 cần driver 570 trở lên, mà bản đó không hỗ trợ nhân này.
+## Card NVIDIA
+Gói này chỉ dành cho Intel. Máy kiểu DVA3221 có card NVIDIA thì xem [syno_nvidia_gpu_driver](https://github.com/pdbear/syno_nvidia_gpu_driver) của pdbear (driver 550). Đó không phải sản phẩm của chúng tôi và chúng tôi chưa thử.
 
 ## Dành cho người thích dùng SSH
 ```

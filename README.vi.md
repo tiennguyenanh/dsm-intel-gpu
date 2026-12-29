@@ -1,10 +1,10 @@
-# Driver GPU Intel cho DSM (DVA3221 / denverton) — bản thử nghiệm
+# Driver GPU Intel cho DSM (DVA3221 / denverton)
 
 Giúp DSM nền **denverton** dùng được GPU tích hợp trong CPU Intel, thứ mà Synology không kèm driver. Dành cho máy Xpenology chạy DSM kiểu DVA3221.
 
 [English](README.md)
 
-> **Đây là bản thử nghiệm, bạn tự chịu rủi ro.** Driver chạy trong nhân hệ thống, có lỗi là NAS có thể treo. Đến nay mới chạy trên **một máy thật** (DSM 7.4.1, Core i5-8500T, UHD 630). Hãy sao lưu dữ liệu quan trọng trước, và đừng thử lúc đang sửa ổ RAID hay chép tệp lớn.
+> **Đọc trước khi cài.** Bạn tự chịu rủi ro khi dùng: driver chạy trong nhân hệ thống, có lỗi là NAS có thể treo. Đến nay mới chạy trên **một máy thật** (DSM 7.4.1, Core i5-8500T, UHD 630). Hãy sao lưu dữ liệu quan trọng trước, và đừng thử lúc đang sửa ổ RAID hay chép tệp lớn.
 
 ## Làm được gì
 - Cho chương trình tính toán trên GPU Intel qua `/dev/dri/renderD*`

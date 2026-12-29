@@ -76,7 +76,7 @@ Synology không chính thức mở cách này cho gói của người khác. DSM
 Driver này dành cho người muốn giữ kiểu máy **DVA3221**. Nếu kiểu máy nào cũng được thì chạy DSM kiểu **SA6400** có thể dễ hơn: các loader như Arc đã kèm driver Intel cho nền đó, chạy được cả CPU đời mới hơn.
 
 ## Card NVIDIA
-Gói này chỉ dành cho Intel. Máy kiểu DVA3221 có card NVIDIA thì xem [syno_nvidia_gpu_driver](https://github.com/pdbear/syno_nvidia_gpu_driver) của pdbear (driver 550). Đó không phải sản phẩm của chúng tôi và chúng tôi chưa thử.
+Gói này chỉ dành cho Intel. Máy kiểu DVA3221 có card NVIDIA thì xem [syno_nvidia_gpu_driver](https://github.com/pdbear/syno_nvidia_gpu_driver) của pdbear (driver 550). Đó không phải sản phẩm của chúng tôi và chúng tôi chưa thử. Một số người dùng báo AI của Surveillance Station không chạy với driver đó, nên nếu bạn cần phần này thì hãy hỏi họ trước.
 
 ## Dành cho người thích dùng SSH
 ```

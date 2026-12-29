@@ -76,7 +76,7 @@ Synology does not officially offer this way to packages of others. It works on D
 It is for those who want to stay on the **DVA3221**. If the model does not matter to you, DSM as an **SA6400** may be the easier way: loaders such as Arc bring an Intel driver for it, which also covers newer CPUs.
 
 ## NVIDIA cards
-This package is for Intel only. For an NVIDIA card in a DVA3221 system, see [syno_nvidia_gpu_driver](https://github.com/pdbear/syno_nvidia_gpu_driver) by pdbear (driver 550). It is not our work and we have not tested it.
+This package is for Intel only. For an NVIDIA card in a DVA3221 system, see [syno_nvidia_gpu_driver](https://github.com/pdbear/syno_nvidia_gpu_driver) by pdbear (driver 550). It is not our work and we have not tested it. Some of its users reported that the AI of Surveillance Station did not run with it, so ask there first if you need that.
 
 ## For those who prefer SSH
 ```

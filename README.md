@@ -12,6 +12,8 @@ Makes the graphics unit inside Intel CPUs usable on DSM systems of the **denvert
 - Is installed like any other package and tried with one button
 - Takes itself out when something goes wrong (see below)
 
+This is only the driver. An app that wants to use the GPU has to bring Intel's libraries itself (OpenCL, OpenVINO and so on); NextSurveillance does.
+
 ## What it cannot do yet
 - **No screen output.** The HDMI or DisplayPort socket stays dark; that part was left out on purpose
 - **Video transcoding** (Plex, Jellyfin, Synology Photos and others) has not been tested. Do not count on it
@@ -37,7 +39,7 @@ How far each version was tested:
 | 7.2 | yes | yes | no |
 | 7.3 | yes | no | no |
 
-On the real machine, the package was installed on DSM 7.4.1 with the driver already loaded by hand, and all four parts of the GPU passed their check. Loading by itself after a restart has only been tested in virtual machines so far.
+On the real machine (DSM 7.4.1) the package was installed, all four parts of the GPU passed their check, and the driver loaded by itself after a restart of the NAS. The forced faults were tried in virtual machines only.
 
 ## Install
 No SSH and no commands.

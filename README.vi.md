@@ -12,6 +12,8 @@ Giúp DSM nền **denverton** dùng được GPU tích hợp trong CPU Intel, th
 - Cài như mọi gói khác, thử bằng một nút bấm
 - Tự gỡ khi có sự cố (xem bên dưới)
 
+Đây chỉ là driver. Ứng dụng muốn dùng GPU phải tự mang theo thư viện của Intel (OpenCL, OpenVINO…); NextSurveillance đã có sẵn.
+
 ## Chưa làm được gì
 - **Không xuất hình ra màn hình.** Cổng HDMI hay DisplayPort vẫn tối, phần này được bỏ có chủ ý
 - **Chuyển mã video** (Plex, Jellyfin, Synology Photos…) chưa thử, đừng trông vào nó
@@ -37,7 +39,7 @@ Từng bản đã thử tới đâu:
 | 7.2 | rồi | rồi | chưa |
 | 7.3 | rồi | chưa | chưa |
 
-Trên máy thật, gói đã cài được vào DSM 7.4.1 khi driver đang được nạp tay từ trước, và cả bốn phần của GPU đều đạt phép kiểm. Phần tự nạp sau khi khởi động lại đến nay mới thử trong máy ảo.
+Trên máy thật (DSM 7.4.1), gói đã cài được, cả bốn phần của GPU đều đạt phép kiểm, và driver tự nạp sau khi NAS khởi động lại. Các ca gây lỗi thì mới thử trong máy ảo.
 
 ## Cài đặt
 Không cần SSH, không phải gõ lệnh.
